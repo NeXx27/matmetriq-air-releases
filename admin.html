@@ -490,6 +490,49 @@
             gap: 8px;
         }
 
+        .plan-section-tag {
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--text-secondary);
+            margin: 6px 0 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .plan-section-tag.academy {
+            color: #34d399;
+        }
+
+        .plan-section-tag.competition {
+            color: #60a5fa;
+        }
+
+        .btn-action.academy {
+            background: rgba(16, 185, 129, 0.14);
+            border-color: rgba(16, 185, 129, 0.35);
+            color: #6ee7b7;
+        }
+
+        .btn-action.academy:hover {
+            background: rgba(16, 185, 129, 0.25);
+        }
+
+        @media (max-width: 540px) {
+            .preset-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .machine-meta-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            .actions-row {
+                justify-content: flex-start;
+            }
+        }
+
         .preset-btn {
             background: rgba(255, 255, 255, 0.03);
             border: 1px solid var(--border-subtle);
@@ -705,6 +748,11 @@
                     <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
                 </svg>
             </button>
+            <button type="button" class="btn-icon" onclick="configureGithubToken()" title="Set GitHub Token">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+                </svg>
+            </button>
         </div>
     </header>
 
@@ -780,29 +828,46 @@
             </div>
 
             <div class="field-group">
-                <label class="field-label">Select License Duration</label>
+                <label class="field-label">Select License Plan</label>
+                <div class="plan-section-tag academy">Academy • Daily Use (30 matches/day)</div>
                 <div class="preset-grid">
-                    <button type="button" class="preset-btn active" id="genPreset-1" onclick="setGenPreset(1, 4000)">
-                        <div class="preset-duration">1 Day</div>
-                        <div class="preset-price">₹4,000</div>
-                    </button>
-                    <button type="button" class="preset-btn" id="genPreset-3" onclick="setGenPreset(3, 10000)">
-                        <div class="preset-duration">3 Days</div>
-                        <div class="preset-price">₹10,000</div>
-                    </button>
-                    <button type="button" class="preset-btn" id="genPreset-7" onclick="setGenPreset(7, 20000)">
-                        <div class="preset-duration">7 Days</div>
-                        <div class="preset-price">₹20,000</div>
-                    </button>
-                    <button type="button" class="preset-btn" id="genPreset-30" onclick="setGenPreset(30, 50000)">
+                    <button type="button" class="preset-btn active" onclick="setGenPreset(30, 1499, 'academy', this)">
                         <div class="preset-duration">30 Days</div>
-                        <div class="preset-price">₹50,000</div>
+                        <div class="preset-price">₹1,499 • 30/day</div>
                     </button>
-                    <button type="button" class="preset-btn" id="genPreset-0" onclick="setGenPreset(0, 120000)">
+                    <button type="button" class="preset-btn" onclick="setGenPreset(90, 3999, 'academy', this)">
+                        <div class="preset-duration">90 Days</div>
+                        <div class="preset-price">₹3,999 • 30/day</div>
+                    </button>
+                    <button type="button" class="preset-btn" onclick="setGenPreset(365, 11999, 'academy', this)">
+                        <div class="preset-duration">1 Year</div>
+                        <div class="preset-price">₹11,999 • 30/day</div>
+                    </button>
+                </div>
+
+                <div class="plan-section-tag competition">Competition • Events (Unlimited)</div>
+                <div class="preset-grid">
+                    <button type="button" class="preset-btn" onclick="setGenPreset(1, 4000, 'competition', this)">
+                        <div class="preset-duration">1 Day</div>
+                        <div class="preset-price">₹4,000 • Unlim</div>
+                    </button>
+                    <button type="button" class="preset-btn" onclick="setGenPreset(3, 10000, 'competition', this)">
+                        <div class="preset-duration">3 Days</div>
+                        <div class="preset-price">₹10,000 • Unlim</div>
+                    </button>
+                    <button type="button" class="preset-btn" onclick="setGenPreset(7, 20000, 'competition', this)">
+                        <div class="preset-duration">7 Days</div>
+                        <div class="preset-price">₹20,000 • Unlim</div>
+                    </button>
+                    <button type="button" class="preset-btn" onclick="setGenPreset(30, 50000, 'competition', this)">
+                        <div class="preset-duration">30 Days</div>
+                        <div class="preset-price">₹50,000 • Unlim</div>
+                    </button>
+                    <button type="button" class="preset-btn" onclick="setGenPreset(0, 120000, 'competition', this)">
                         <div class="preset-duration">Lifetime</div>
-                        <div class="preset-price">Perpetual</div>
+                        <div class="preset-price">₹1,20,000</div>
                     </button>
-                    <button type="button" class="preset-btn" id="genPreset-test" onclick="setGenPreset(1, 1, true)">
+                    <button type="button" class="preset-btn" onclick="setGenPreset(1, 1, 'competition', this)">
                         <div class="preset-duration">Test (Dev)</div>
                         <div class="preset-price">₹1</div>
                     </button>
@@ -841,29 +906,46 @@
         </div>
 
         <div class="field-group">
-            <label class="field-label">Duration Plan</label>
+            <label class="field-label">Select Plan</label>
+            <div class="plan-section-tag academy">Academy • Daily Use (30 matches/day)</div>
             <div class="preset-grid">
-                <button type="button" class="preset-btn active" id="modalPreset-1" onclick="setModalPreset(1, 4000)">
-                    <div class="preset-duration">1 Day</div>
-                    <div class="preset-price">₹4,000</div>
-                </button>
-                <button type="button" class="preset-btn" id="modalPreset-3" onclick="setModalPreset(3, 10000)">
-                    <div class="preset-duration">3 Days</div>
-                    <div class="preset-price">₹10,000</div>
-                </button>
-                <button type="button" class="preset-btn" id="modalPreset-7" onclick="setModalPreset(7, 20000)">
-                    <div class="preset-duration">7 Days</div>
-                    <div class="preset-price">₹20,000</div>
-                </button>
-                <button type="button" class="preset-btn" id="modalPreset-30" onclick="setModalPreset(30, 50000)">
+                <button type="button" class="preset-btn active" id="modalPresetDefault" onclick="setModalPreset(30, 1499, 'academy', this)">
                     <div class="preset-duration">30 Days</div>
-                    <div class="preset-price">₹50,000</div>
+                    <div class="preset-price">₹1,499 • 30/day</div>
                 </button>
-                <button type="button" class="preset-btn" id="modalPreset-0" onclick="setModalPreset(0, 120000)">
+                <button type="button" class="preset-btn" onclick="setModalPreset(90, 3999, 'academy', this)">
+                    <div class="preset-duration">90 Days</div>
+                    <div class="preset-price">₹3,999 • 30/day</div>
+                </button>
+                <button type="button" class="preset-btn" onclick="setModalPreset(365, 11999, 'academy', this)">
+                    <div class="preset-duration">1 Year</div>
+                    <div class="preset-price">₹11,999 • 30/day</div>
+                </button>
+            </div>
+
+            <div class="plan-section-tag competition">Competition • Events (Unlimited)</div>
+            <div class="preset-grid">
+                <button type="button" class="preset-btn" onclick="setModalPreset(1, 4000, 'competition', this)">
+                    <div class="preset-duration">1 Day</div>
+                    <div class="preset-price">₹4,000 • Unlim</div>
+                </button>
+                <button type="button" class="preset-btn" onclick="setModalPreset(3, 10000, 'competition', this)">
+                    <div class="preset-duration">3 Days</div>
+                    <div class="preset-price">₹10,000 • Unlim</div>
+                </button>
+                <button type="button" class="preset-btn" onclick="setModalPreset(7, 20000, 'competition', this)">
+                    <div class="preset-duration">7 Days</div>
+                    <div class="preset-price">₹20,000 • Unlim</div>
+                </button>
+                <button type="button" class="preset-btn" onclick="setModalPreset(30, 50000, 'competition', this)">
+                    <div class="preset-duration">30 Days</div>
+                    <div class="preset-price">₹50,000 • Unlim</div>
+                </button>
+                <button type="button" class="preset-btn" onclick="setModalPreset(0, 120000, 'competition', this)">
                     <div class="preset-duration">Lifetime</div>
-                    <div class="preset-price">Perpetual</div>
+                    <div class="preset-price">₹1,20,000</div>
                 </button>
-                <button type="button" class="preset-btn" id="modalPreset-test" onclick="setModalPreset(1, 1, true)">
+                <button type="button" class="preset-btn" onclick="setModalPreset(1, 1, 'competition', this)">
                     <div class="preset-duration">Test (Dev)</div>
                     <div class="preset-price">₹1</div>
                 </button>
@@ -892,19 +974,34 @@
         for (let i = 0; i < h.length; i += 2) s += String.fromCharCode(parseInt(h.substr(i, 2), 16));
         return s;
     }
-    const GITHUB_TOKEN = localStorage.getItem('matsync_gh_token') || decodeHex('6768705f4577796a4467377867386945477263464f5170474763537757584b5a3433324732354269');
+    let GITHUB_TOKEN = localStorage.getItem('matsync_gh_token') || decodeHex('6768705f4577796a4467377867386945477263464f5170474763537757584b5a3433324732354269');
     const GITHUB_REPO = 'NeXx27/matmetriq-air-releases';
     const GITHUB_API_URL = `https://api.github.com/repos/${GITHUB_REPO}/contents/machines.json`;
     const SECRET = 'MMQ-AIR-2024-$ecr3t-K3y-!nT3rnaL-X9Z';
     const KEY_PREFIX = 'MSX';
+    const ACADEMY_KEY_PREFIX = 'MSA';
     const DEFAULT_PIN = '2026';
 
     let machinesRegistry = {};
-    let selectedGenDays = 1;
-    let selectedGenAmount = 4000;
-    let selectedModalDays = 1;
-    let selectedModalAmount = 4000;
+    let selectedGenDays = 30;
+    let selectedGenAmount = 1499;
+    let selectedGenPlanType = 'academy';
+    let selectedModalDays = 30;
+    let selectedModalAmount = 1499;
+    let selectedModalPlanType = 'academy';
     let generatedKeyObject = null;
+
+    function configureGithubToken() {
+        const next = prompt('Paste your GitHub Personal Access Token (with repo Contents write access):', localStorage.getItem('matsync_gh_token') || '');
+        if (next === null) return;
+        const trimmed = next.trim();
+        if (trimmed) {
+            localStorage.setItem('matsync_gh_token', trimmed);
+            GITHUB_TOKEN = trimmed;
+            showToast('GitHub Token saved on this device');
+            syncWithGithub(true);
+        }
+    }
 
     // ─── PIN SECURITY ─────────────────────────────────────────────────────────
     function checkPin() {
@@ -952,20 +1049,22 @@
             .toUpperCase();
     }
 
-    async function generateLicenseKey(machineId, days) {
+    async function generateLicenseKey(machineId, days, planType = 'competition') {
         let midClean = machineId.trim().toUpperCase();
         if (!midClean.startsWith('DEV-')) midClean = 'DEV-' + midClean;
 
         const expiryTs = days === 0 ? 0 : Math.floor(Date.now() / 1000) + (days * 86400);
         const payload = `${midClean}|${expiryTs}`;
         const sig = await computeHmac(SECRET, payload);
+        const prefix = planType === 'academy' ? ACADEMY_KEY_PREFIX : KEY_PREFIX;
         const midShort = midClean.replace('DEV-', '').substring(0, 8);
         const ts36 = expiryTs.toString(36).toUpperCase().padStart(7, '0');
 
         return {
-            key: `${KEY_PREFIX}-${midShort}-${ts36}-${sig}`,
+            key: `${prefix}-${midShort}-${ts36}-${sig}`,
             machineId: midClean,
             days,
+            planType,
             expiryTs,
             expiresAt: days === 0 ? null : new Date(expiryTs * 1000).toISOString(),
             permanent: days === 0
@@ -1148,9 +1247,10 @@
                     ? `<span class="badge-status" style="background:rgba(234,179,8,0.12); color:#facc15; border:1px solid rgba(234,179,8,0.3);">PENDING</span>`
                     : `<span class="badge-status badge-active">ACTIVE</span>`);
 
+            const planLabel = m.planType === 'academy' ? 'Academy (30/day) • ' : '';
             const planText = m.permanent 
-                ? 'Lifetime (Permanent)' 
-                : `${m.days || 1} Day${(m.days || 1) > 1 ? 's' : ''} (₹${(m.amount || 0).toLocaleString('en-IN')})`;
+                ? 'Lifetime (Unlimited)' 
+                : `${planLabel}${m.days || 1} Day${(m.days || 1) > 1 ? 's' : ''} (₹${(m.amount || 0).toLocaleString('en-IN')})`;
 
             const expiryText = m.permanent 
                 ? 'Never' 
@@ -1193,13 +1293,14 @@
                     </div>
 
                     <div class="quick-plans-bar" style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; padding:8px 0 2px 0; border-top:1px solid rgba(255,255,255,0.06);">
-                        <span style="font-size:0.66rem; color:var(--text-tertiary); font-weight:700; text-transform:uppercase;">1-Tap Activate:</span>
-                        <button type="button" class="btn-action primary" onclick="quickActivate('${m.machineId}', 1, 4000)">1D (₹4k)</button>
-                        <button type="button" class="btn-action primary" onclick="quickActivate('${m.machineId}', 3, 10000)">3D (₹10k)</button>
-                        <button type="button" class="btn-action primary" onclick="quickActivate('${m.machineId}', 7, 20000)">7D (₹20k)</button>
-                        <button type="button" class="btn-action primary" onclick="quickActivate('${m.machineId}', 30, 50000)">30D (₹50k)</button>
-                        <button type="button" class="btn-action primary" onclick="quickActivate('${m.machineId}', 0, 120000)">Lifetime</button>
-                        <button type="button" class="btn-action" onclick="quickActivate('${m.machineId}', 1, 1)">Test ₹1</button>
+                        <span style="font-size:0.66rem; color:var(--text-tertiary); font-weight:700; text-transform:uppercase;">1-Tap:</span>
+                        <button type="button" class="btn-action academy" onclick="quickActivate('${m.machineId}', 30, 1499, 'academy')">Acad 30D (₹1499)</button>
+                        <button type="button" class="btn-action academy" onclick="quickActivate('${m.machineId}', 90, 3999, 'academy')">Acad 90D (₹3999)</button>
+                        <button type="button" class="btn-action primary" onclick="quickActivate('${m.machineId}', 1, 4000, 'competition')">1D (₹4k)</button>
+                        <button type="button" class="btn-action primary" onclick="quickActivate('${m.machineId}', 3, 10000, 'competition')">3D (₹10k)</button>
+                        <button type="button" class="btn-action primary" onclick="quickActivate('${m.machineId}', 30, 50000, 'competition')">30D (₹50k)</button>
+                        <button type="button" class="btn-action primary" onclick="quickActivate('${m.machineId}', 0, 120000, 'competition')">Lifetime</button>
+                        <button type="button" class="btn-action" onclick="quickActivate('${m.machineId}', 1, 1, 'competition')">Test ₹1</button>
                     </div>
 
                     ${m.key ? `
@@ -1236,13 +1337,14 @@
         }
     }
 
-    async function quickActivate(machineId, days, amount) {
-        const keyInfo = await generateLicenseKey(machineId, days);
+    async function quickActivate(machineId, days, amount, planType = 'competition') {
+        const keyInfo = await generateLicenseKey(machineId, days, planType);
         machinesRegistry[machineId] = {
             machineId,
             key: keyInfo.key,
             days,
             amount,
+            planType,
             status: 'ACTIVE',
             activatedAt: new Date().toISOString(),
             expiresAt: keyInfo.expiresAt,
@@ -1276,7 +1378,7 @@
         const input = document.getElementById('modalMidInput');
         input.value = prefillMid;
         modal.classList.add('show');
-        setModalPreset(1, 4000);
+        setModalPreset(30, 1499, 'academy', document.getElementById('modalPresetDefault'));
         setTimeout(() => input.focus(), 100);
     }
 
@@ -1284,12 +1386,12 @@
         document.getElementById('activateModal').classList.remove('show');
     }
 
-    function setModalPreset(days, amount, test = false) {
+    function setModalPreset(days, amount, planType = 'competition', el = null) {
         selectedModalDays = days;
         selectedModalAmount = amount;
+        selectedModalPlanType = planType;
         document.querySelectorAll('#activateModal .preset-btn').forEach(b => b.classList.remove('active'));
-        const target = test ? document.getElementById('modalPreset-test') : document.getElementById(`modalPreset-${days}`);
-        if (target) target.classList.add('active');
+        if (el) el.classList.add('active');
     }
 
     async function submitModalActivation() {
@@ -1308,7 +1410,7 @@
         btn.textContent = 'Activating...';
         btn.disabled = true;
 
-        await quickActivate(mid, selectedModalDays, selectedModalAmount);
+        await quickActivate(mid, selectedModalDays, selectedModalAmount, selectedModalPlanType);
 
         btn.textContent = 'Activate & Push';
         btn.disabled = false;
@@ -1316,12 +1418,12 @@
     }
 
     // ─── TAB 2 MANUAL GENERATOR ───────────────────────────────────────────────
-    function setGenPreset(days, amount, test = false) {
+    function setGenPreset(days, amount, planType = 'competition', el = null) {
         selectedGenDays = days;
         selectedGenAmount = amount;
+        selectedGenPlanType = planType;
         document.querySelectorAll('#viewGenerator .preset-btn').forEach(b => b.classList.remove('active'));
-        const target = test ? document.getElementById('genPreset-test') : document.getElementById(`genPreset-${days}`);
-        if (target) target.classList.add('active');
+        if (el) el.classList.add('active');
     }
 
     async function generateManualKey() {
@@ -1336,7 +1438,7 @@
 
         if (!mid.startsWith('DEV-')) mid = 'DEV-' + mid;
 
-        generatedKeyObject = await generateLicenseKey(mid, selectedGenDays);
+        generatedKeyObject = await generateLicenseKey(mid, selectedGenDays, selectedGenPlanType);
         document.getElementById('genKeyOutput').textContent = generatedKeyObject.key;
         document.getElementById('genResultCard').style.display = 'block';
     }
@@ -1349,7 +1451,7 @@
 
     async function saveGenKeyToRegistry() {
         if (!generatedKeyObject) return;
-        await quickActivate(generatedKeyObject.machineId, selectedGenDays, selectedGenAmount);
+        await quickActivate(generatedKeyObject.machineId, selectedGenDays, selectedGenAmount, selectedGenPlanType);
         switchTab('machines');
     }
 
